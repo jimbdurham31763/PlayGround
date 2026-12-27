@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Grand Line Clash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">☠</div>
+        <div>
+          <div class="brand-name">GRAND LINE <span>CLASH</span></div>
+          <div class="brand-sub">TRADING CARD DUEL</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="soundBtn" title="Toggle sound">◖))</button>
+        <button class="icon-button" id="helpBtn" title="How to play">?</button>
+        <button class="icon-button" id="restartBtn" title="Restart match">↻</button>
+      </div>
+    </header>
+
+    <section class="battlefield">
+      <div class="player-strip enemy-strip">
+        <div class="avatar enemy-avatar">M</div>
+        <div class="player-meta">
+          <strong>MARINE</strong>
+          <span>OPERATION</span>
+        </div>
+        <div class="life-track" id="enemyLife"></div>
+        <div class="resource"><span class="don">DON!</span><strong id="enemyDon">7</strong></div>
+      </div>
+
+      <div class="board">
+        <section class="stage enemy-stage" id="enemyStage">
+          <div class="stage-label">OPPONENT'S FIELD</div>
+          <div class="slot leader-slot" id="enemyLeader"></div>
+          <div class="character-row" id="enemyCharacters"></div>
+        </section>
+
+        <div class="center-line">
+          <div class="turn-ribbon" id="turnRibbon">YOUR TURN</div>
+          <button class="end-turn" id="endTurnBtn">END TURN <span>›</span></button>
+        </div>
+
+        <section class="stage player-stage">
+          <div class="stage-label">YOUR FIELD</div>
+          <div class="slot leader-slot" id="playerLeader"></div>
+          <div class="character-row" id="playerCharacters"></div>
+        </section>
+      </div>
+
+      <div class="player-strip player-strip-bottom">
+        <div class="avatar player-avatar">S</div>
+        <div class="player-meta">
+          <strong>STRAW CAPTAIN</strong>
+          <span>RED HAT CREW</span>
+        </div>
+        <div class="life-track" id="playerLife"></div>
+        <div class="resource"><span class="don">DON!</span><strong id="playerDon">7</strong></div>
+      </div>
+
+      <section class="hand-dock">
+        <div class="hand-title">HAND <span id="handCount">5</span></div>
+        <div class="hand" id="hand"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal">
+      <button class="modal-close" id="closeHelp">×</button>
+      <div class="modal-kicker">QUICK GUIDE</div>
+      <h2>Win the Grand Line duel</h2>
+      <div class="rules-grid">
+        <div><b>1</b><strong>Deploy</strong><span>Play characters from your hand by spending DON! resources.</span></div>
+        <div><b>2</b><strong>Attack</strong><span>Click one of your ready characters, then click an enemy character or leader.</span></div>
+        <div><b>3</b><strong>End Turn</strong><span>Crush 5 life cards. The rival's leader reaches 0 life and you win.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
